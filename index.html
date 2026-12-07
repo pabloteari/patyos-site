@@ -1,0 +1,217 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PatyOS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a product launch page, warm and confident
+   IDEA a desk at night: the iPhone lying in front of a monitor that shows the PatyOS desktop
+   PICTURE large SVG scene of monitor + desktop (dock, windows) + iPhone as trackpad
+   COLOUR brand indigo #212985 ground, violet #7545db, coral #ff7a78, peach #ffb873; white text
+   TYPE Sora 800 + Inter
+   LAYOUT laptop: title band on top, scene full width beneath; phone: title, scene, then sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8ff,#100c24);--ink:light-dark(#1b1640,#efeaff);--muted:light-dark(#5d5780,#a9a2cc);--card:light-dark(#ffffff,#1b1638);--line:light-dark(#e6e0f5,#2c2550);--indigo:#212985;--violet:#7545db;--coral:#ff7a78;--peach:#ffb873}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:radial-gradient(120% 90% at 85% 0%,#ff7a7855,transparent 55%),linear-gradient(160deg,#141a5c,var(--indigo) 35%,#4a2aa8 75%,var(--violet));color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;max-width:1180px;margin:0 auto 34px}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px Sora,sans-serif}
+.mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(45deg,var(--indigo),var(--violet),var(--coral),var(--peach));box-shadow:inset 0 0 0 1.5px #ffffff55}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;font-weight:500}
+nav .links a{text-decoration:none;opacity:.9}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:end;max-width:1180px;margin:0 auto}
+.top h1{font-size:clamp(36px,5.4vw,62px)}
+.top p{font-size:18px;opacity:.9;margin:14px 0 0;max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.primary{background:#fff;color:var(--indigo)}
+.btn.ghost{border:1.5px solid #ffffff88;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:#ffffff14;border:1px solid #ffffff26;border-radius:16px;padding:14px}
+.stat b{display:block;font:800 26px Sora,sans-serif}
+.stat span{font-size:13px;opacity:.85}
+.fig{position:relative;height:clamp(300px,44vw,560px);max-width:1180px;margin:34px auto 0}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sec h2{font-size:clamp(28px,3.4vw,40px);max-width:20em}
+.lead{color:var(--muted);max-width:44em;margin:10px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:28px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.feat h3{font-size:18px;margin-bottom:6px}
+.feat p{margin:0;color:var(--muted);font-size:15px}
+.dot{width:12px;height:12px;border-radius:4px;display:inline-block;margin-right:8px;vertical-align:1px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.step{border-top:3px solid var(--violet);padding-top:14px}
+.step b{font:800 44px Sora,sans-serif;color:var(--coral);line-height:1}
+.step h3{font-size:19px;margin:8px 0 6px}
+.step p{margin:0;color:var(--muted)}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.plan{border-radius:22px;padding:24px;border:1px solid var(--line);background:var(--card)}
+.plan.pro{background:linear-gradient(160deg,#2a1d78,var(--violet));color:#fff;border:0}
+.plan h3{font-size:24px}
+.price{font:800 34px Sora,sans-serif;margin:8px 0 2px}
+.plan ul{padding-left:20px;margin:14px 0 0}
+.plan li{margin:6px 0}
+.small{font-size:13px;color:var(--muted)}
+.plan.pro .small{color:#ffffffcc}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:600;cursor:pointer;font-size:17px}
+details p{color:var(--muted);margin:8px 0 0}
+.policy{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);margin-top:24px}
+.policy h3{font-size:18px;margin:18px 0 6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+footer{background:#0b0920;color:#cfc8ef}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:800px){.top{grid-template-columns:minmax(0,1fr)}.steps,.plans{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat b{font-size:21px}}
+@media(prefers-reduced-motion:no-preference){#cursor{transition:transform .9s ease}}
+</style>
+</head><body>
+
+<header class="band hero">
+  <nav>
+    <div class="brand"><span class="mark"></span>PatyOS</div>
+    <div class="links"><a href="#recursos">Recursos</a><a href="#como">Como funciona</a><a href="#planos">Planos</a><a href="#privacidade">Privacidade</a></div>
+  </nav>
+  <div class="top">
+    <div>
+      <h1>Seu iPhone vira um computador de verdade.</h1>
+      <p>Ligue o iPhone num monitor ou numa TV e tenha área de trabalho com janelas, navegador, e-mail, Office, jogos e assistente com IA. O próprio iPhone vira o trackpad.</p>
+      <div class="cta"><a class="btn primary" href="#planos">Ver planos</a><a class="btn ghost" href="#como">Como funciona</a></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>4K</b><span>no monitor pelo cabo USB-C</span></div>
+      <div class="stat"><b>0</b><span>contas ou servidores nossos</span></div>
+      <div class="stat"><b>3</b><span>idiomas: PT, EN e ES</span></div>
+    </div>
+  </div>
+  <div class="fig" id="scene" role="img" aria-label="Um monitor mostrando a área de trabalho do PatyOS, com um iPhone deitado na frente servindo de trackpad"></div>
+</header>
+
+<section class="band sec" id="recursos"><div class="wrap">
+  <h2>Tudo o que você faz num computador, com o celular que já tem.</h2>
+  <p class="lead">Janelas que se encaixam lado a lado, várias mesas, busca que calcula e procura dentro dos documentos, e apps feitos para a tela grande.</p>
+  <div class="grid" id="features"></div>
+</div></section>
+
+<section class="band sec" id="como" style="background:color-mix(in srgb,var(--violet) 8%,var(--bg))"><div class="wrap">
+  <h2>Funciona em três passos.</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Conecte</h3><p>Cabo USB-C no monitor (iPhone 15 ou mais novo) ou Espelhamento de Tela numa Apple TV ou TV com AirPlay.</p></div>
+    <div class="step"><b>2</b><h3>Abra o PatyOS</h3><p>A área de trabalho aparece na tela grande. Teclado, mouse e controle Bluetooth funcionam, mas não são obrigatórios.</p></div>
+    <div class="step"><b>3</b><h3>Use o iPhone como trackpad</h3><p>Um dedo move, toque clica, dois dedos rolam. Com vídeo ou apresentação aberta, o iPhone mostra os controles certos.</p></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="planos"><div class="wrap">
+  <h2>Comece de graça. Libere tudo com uma compra só.</h2>
+  <div class="plans">
+    <div class="plan"><h3>PatyOS</h3><div class="price">Grátis</div><div class="small">Para sempre</div>
+      <ul><li>Área de trabalho com janelas, abas e mesas</li><li>Navegador com notificações dos sites</li><li>Pastas, Fotos, Notas, Música e Calculadora</li><li>Jogos clássicos: Paciência, Xadrez, Mahjong e outros</li><li>Widgets, busca e iPhone como trackpad</li></ul></div>
+    <div class="plan pro"><h3>PatyOS Pro</h3><div class="price">R$ 39,90</div><div class="small">Compra única, sem assinatura · preço previsto</div>
+      <ul><li>Planilhas, Apresentações e edição de Word</li><li>Mail para Gmail, iCloud e Yahoo</li><li>Assistente com Apple Intelligence</li><li>Paint e Editor de Vídeo</li><li>Jogos de Game Boy e Modo TV com controle</li><li>Casa, temas extras e sincronização entre iPhones</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="perguntas" style="padding-top:0"><div class="wrap">
+  <h2>Perguntas comuns</h2>
+  <div style="margin-top:14px">
+    <details open><summary>Quais iPhones funcionam?</summary><p>Pelo cabo, iPhones com USB-C (do iPhone 15 em diante). Sem fio, qualquer iPhone com iOS 27 numa Apple TV ou TV compatível com AirPlay.</p></details>
+    <details><summary>Dá para usar WhatsApp ou Netflix na tela grande?</summary><p>O iOS não deixa um app mostrar outros apps. O WhatsApp Web, o Gmail e outros sites funcionam no navegador do PatyOS, com aviso de mensagem nova.</p></details>
+    <details><summary>Preciso de teclado e mouse?</summary><p>Não. O iPhone vira trackpad e tem teclado na tela. Se tiver teclado e mouse Bluetooth, eles funcionam direto.</p></details>
+    <details><summary>Quais jogos retrô ele roda?</summary><p>Game Boy, Game Boy Color e Game Boy Advance, com os seus próprios arquivos de jogo. O app não vem com jogos comerciais.</p></details>
+  </div>
+</div></section>
+
+<section class="band sec" id="privacidade" style="background:color-mix(in srgb,var(--indigo) 6%,var(--bg))"><div class="wrap">
+  <h2>Política de Privacidade</h2>
+  <p class="lead">Última atualização: 5 de dezembro de 2026.</p>
+  <div class="policy">
+    <p>O PatyOS transforma o iPhone, ligado a um monitor, em um computador. <b>Ele não tem servidor próprio, não exige conta e não coleta, vende nem compartilha dados pessoais.</b> Seus arquivos, fotos, notas, ajustes e jogos ficam no seu iPhone.</p>
+    <h3>O que o app acessa, só se você permitir</h3>
+    <div class="scroll"><table>
+      <tr><th>Permissão</th><th>Para quê</th></tr>
+      <tr><td>Fotos</td><td>Mostrar fotos e vídeos no monitor; salvar capturas, gravações, desenhos e vídeos que você cria</td></tr>
+      <tr><td>Câmera</td><td>App Câmera, digitalizar documentos, chamadas de vídeo em sites</td></tr>
+      <tr><td>Microfone e fala</td><td>Ditado, comandos de voz, Gravador, narração de gravações, chamadas em sites</td></tr>
+      <tr><td>Calendário, Lembretes, Contatos</td><td>Os apps Calendário, Lembretes e Contatos do PatyOS</td></tr>
+      <tr><td>Música</td><td>Tocar a sua biblioteca e o Apple Music</td></tr>
+      <tr><td>Localização aproximada</td><td>Mapas e o widget Clima</td></tr>
+      <tr><td>Casa e Saúde (só leitura)</td><td>Luzes e tomadas; passos, atividade e sono do dia</td></tr>
+      <tr><td>Rede local e NFC</td><td>Outro iPhone como controle de jogo; etiquetas que abrem o app</td></tr>
+      <tr><td>Face ID</td><td>Desbloquear a área de trabalho</td></tr>
+    </table></div>
+    <h3>Quando algo sai do iPhone</h3>
+    <p>Só quando você usa o recurso: sites no navegador (cada um com sua política); o widget Clima envia a localização arredondada (cerca de 10 km) ao Open-Meteo; cotações de moedas vêm do open.er-api.com; a imagem do dia e as capas dos jogos vêm da Wikimedia Commons e do acervo libretro-thumbnails; a busca de músicas usa a API pública da Apple; o Mail fala direto com o servidor de e-mail que você cadastrar, com a senha guardada no Keychain; o Assistente roda no iPhone com a Apple Intelligence, ou envia seu pedido à Anthropic se você escolher a Claude e colocar sua própria chave; o backup copia ajustes e notas para a pasta que você escolher.</p>
+    <h3>Compras</h3>
+    <p>A compra do PatyOS Pro é feita e guardada pela Apple. O app só verifica com a App Store se ela existe.</p>
+    <h3>Crianças</h3>
+    <p>O Modo criança limita os apps e impede apagar arquivos. O app não coleta dados de crianças.</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div class="brand"><span class="mark"></span>PatyOS</div>
+  <div class="small" style="color:#cfc8ef">Contato de suporte: será publicado junto com o app na App Store.</div>
+</div></footer>
+
+<script>
+{
+  const feats = [
+    ['#7545db', 'Office completo', 'Planilhas com fórmulas e Excel, Apresentações com modo apresentador e Word que abre e salva .docx.'],
+    ['#ff7a78', 'Mail de verdade', 'Gmail, iCloud e Yahoo com anexos, respostas e aviso de e-mail novo no monitor.'],
+    ['#ffb873', 'Assistente no iPhone', 'Resume a página aberta, escreve e traduz com a Apple Intelligence, sem conta e sem custo.'],
+    ['#212985', 'iPhone como segunda tela', 'Anotações e cronômetro ao apresentar, controles de vídeo, paleta do Paint e controle de jogo.'],
+    ['#00a37a', 'Jogos e Modo TV', 'Jogos clássicos e de Game Boy, ranking no Game Center e outro iPhone como segundo controle.'],
+    ['#e6408a', 'Seu jeito', 'Temas, papéis de parede animados, widgets que você arrasta, perfis por pessoa e modo criança.'],
+  ];
+  document.getElementById('features').innerHTML = feats.map(([c, t, d]) =>
+    `<div class="feat"><h3><span class="dot" style="background:${c}"></span>${t}</h3><p>${d}</p></div>`).join('');
+
+  const s = document.getElementById('scene');
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight;
+    const mw = Math.min(W * 0.78, H * 1.55), mh = mw * 0.56, mx = (W - mw) / 2, my = 6;
+    const sx = mx + 14, sy = my + 14, sw = mw - 28, sh = mh - 28;
+    const dockN = 9, ic = Math.max(14, sw * 0.042), dw = dockN * ic + (dockN + 1) * ic * 0.25;
+    const icons = ['#3d8bff','#ffb24a','#2bc48a','#ff6b6b','#7c5cff','#1f9bd7','#ff8fc7','#34c759','#8e8e93'];
+    const dock = icons.map((c, i) => `<rect x="${sx + sw / 2 - dw / 2 + ic * 0.25 + i * ic * 1.25}" y="${sy + sh - ic * 1.45}" width="${ic}" height="${ic}" rx="${ic * 0.24}" fill="${c}"/>`).join('');
+    const win = (x, y, w, h, title, body) => `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#fff"/>
+      <rect x="${x}" y="${y}" width="${w}" height="20" rx="8" fill="#eceaf3"/><rect x="${x}" y="${y + 12}" width="${w}" height="8" fill="#eceaf3"/>
+      ${['#ff5f57','#febc2e','#28c840'].map((c, i) => `<circle cx="${x + 12 + i * 12}" cy="${y + 10}" r="4" fill="${c}"/>`).join('')}
+      <text x="${x + w / 2}" y="${y + 14}" text-anchor="middle" font-size="10" font-family="Inter" fill="#555">${title}</text>${body}</g>`;
+    const rows = [...Array(6)].map((_, r) => [...Array(4)].map((_, c) => `<rect x="${sx + sw * 0.06 + c * sw * 0.085}" y="${sy + sh * 0.2 + 26 + r * 16}" width="${sw * 0.08}" height="12" fill="${r === 0 ? '#e3ddf7' : '#f4f2fa'}"/>`).join('')).join('');
+    const bars = [0.5, 0.75, 0.6, 0.9].map((v, i) => `<rect x="${sx + sw * 0.43 - 30 + i * 14}" y="${sy + sh * 0.2 + 120 - v * 50}" width="10" height="${v * 50}" rx="2" fill="#7545db"/>`).join('');
+    const sheet = win(sx + sw * 0.04, sy + sh * 0.18, sw * 0.42, sh * 0.52, 'Planilhas', rows + bars);
+    const mailLines = [...Array(5)].map((_, i) => `<circle cx="${sx + sw * 0.52 + 14}" cy="${sy + sh * 0.3 + 34 + i * 20}" r="4" fill="${i < 2 ? '#3d8bff' : 'transparent'}"/><rect x="${sx + sw * 0.52 + 24}" y="${sy + sh * 0.3 + 28 + i * 20}" width="${sw * 0.18}" height="6" rx="3" fill="#cfcae2"/><rect x="${sx + sw * 0.52 + 24}" y="${sy + sh * 0.3 + 37 + i * 20}" width="${sw * 0.12}" height="4" rx="2" fill="#e5e1f1"/>`).join('');
+    const mail = win(sx + sw * 0.52, sy + sh * 0.3, sw * 0.42, sh * 0.48, 'Mail', mailLines);
+    const pw = Math.min(W * 0.36, 300), ph = pw * 0.46, px = W / 2 - pw / 2, py = my + mh + (H - my - mh) * 0.42;
+    s.innerHTML = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+      <defs><linearGradient id="wall" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#212985"/><stop offset=".45" stop-color="#7545db"/><stop offset=".8" stop-color="#ff7a78"/><stop offset="1" stop-color="#ffb873"/></linearGradient>
+      <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff22"/><stop offset="1" stop-color="#ffffff05"/></linearGradient></defs>
+      <rect x="0" y="${my + mh + 26}" width="${W}" height="${H}" fill="url(#desk)"/>
+      <rect x="${W / 2 - mw * 0.06}" y="${my + mh}" width="${mw * 0.12}" height="26" fill="#0d1030"/>
+      <rect x="${W / 2 - mw * 0.16}" y="${my + mh + 22}" width="${mw * 0.32}" height="8" rx="4" fill="#0d1030"/>
+      <rect x="${mx}" y="${my}" width="${mw}" height="${mh}" rx="14" fill="#0d1030"/>
+      <rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="4" fill="url(#wall)"/>
+      <rect x="${sx}" y="${sy}" width="${sw}" height="16" fill="#00000033"/>
+      <text x="${sx + 10}" y="${sy + 12}" font-size="10" font-family="Inter" font-weight="600" fill="#fff">PatyOS   Arquivo   Editar   Janela</text>
+      ${sheet}${mail}
+      <rect x="${sx + sw / 2 - dw / 2}" y="${sy + sh - ic * 1.7}" width="${dw}" height="${ic * 1.5}" rx="${ic * 0.4}" fill="#ffffff40"/>${dock}
+      <path id="cursor" d="M0 0 L0 16 L4.5 12 L8 19 L10.5 18 L7 11 L13 11 Z" fill="#fff" stroke="#000" stroke-width="1.2" transform="translate(${sx + sw * 0.62} ${sy + sh * 0.42})"/>
+      <rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="${ph * 0.22}" fill="#0d1030"/>
+      <rect x="${px + 6}" y="${py + 6}" width="${pw - 12}" height="${ph - 12}" rx="${ph * 0.18}" fill="#1b1d3a"/>
+      <text x="${W / 2}" y="${py + ph / 2 + 5}" text-anchor="middle" font-size="13" font-family="Inter" fill="#ffffff88">trackpad</text>
+      <circle cx="${px + pw * 0.62}" cy="${py + ph * 0.52}" r="${ph * 0.12}" fill="#ffffff2a"/>
+    </svg>`;
+  };
+  const ro = new ResizeObserver(draw); ro.observe(s); draw();
+}
+</script>
+</body></html>
